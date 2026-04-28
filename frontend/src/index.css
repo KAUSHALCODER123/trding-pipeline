@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-dark: #050505;
+  --bg-gradient: radial-gradient(circle at top right, #1a1a2e, #050505 60%);
+  --bg-glass: rgba(20, 22, 30, 0.4);
+  --bg-glass-hover: rgba(30, 34, 45, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --primary: #00f0ff;
+  --primary-glow: rgba(0, 240, 255, 0.4);
+  --secondary: #7b2cbf;
+  --text-main: #f0f2f5;
+  --text-muted: #a0a5b5;
+  --up: #00e676;
+  --up-bg: rgba(0, 230, 118, 0.15);
+  --down: #ff1744;
+  --down-bg: rgba(255, 23, 68, 0.15);
+  --border: rgba(255, 255, 255, 0.05);
+  --font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  --glass-blur: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-dark);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: var(--font-family);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  grid-template-rows: 70px 1fr 320px;
+  height: 100vh;
+  width: 100vw;
+  padding: 16px;
+  gap: 16px;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.logo svg {
+  color: var(--primary);
+  filter: drop-shadow(0 0 8px var(--primary-glow));
+}
+
+.news-sidebar {
+  grid-row: 2 / -1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.section-header {
+  padding: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--glass-border);
+  position: sticky;
+  top: 0;
+  background: rgba(20, 22, 30, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+}
+
+.news-item {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.news-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--primary);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+  transform-origin: center;
+}
+
+.news-item:hover {
+  background: var(--bg-glass-hover);
+  padding-left: 26px;
+}
+
+.news-item:hover::before {
+  transform: scaleY(1);
+}
+
+.news-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.news-meta {
+  font-size: 0.75rem;
+  color: var(--primary);
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+}
+
+.main-chart {
+  grid-row: 2 / 3;
+  display: flex;
+  flex-direction: column;
+}
+
+.trade-feed {
+  grid-row: 3 / 4;
+  overflow-y: auto;
+  position: relative;
+}
+
+.trade-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.trade-table th {
+  position: sticky;
+  top: 0;
+  background: rgba(20, 22, 30, 0.85);
+  backdrop-filter: blur(8px);
+  text-align: left;
+  padding: 14px 24px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--glass-border);
+  z-index: 2;
+}
+
+.trade-table td {
+  padding: 12px 24px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s;
+}
+
+.trade-table tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.price-up { 
+  color: var(--up);
+  text-shadow: 0 0 8px rgba(0, 230, 118, 0.3);
+}
+.price-down { 
+  color: var(--down); 
+  text-shadow: 0 0 8px rgba(255, 23, 68, 0.3);
+}
+
+.ticker-group {
+  display: flex;
+  gap: 32px;
+}
+
+.ticker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.3s;
+}
+
+.ticker:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+
+.ticker-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.ticker-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.live-indicator svg {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; filter: drop-shadow(0 0 4px var(--primary)); }
+  100% { opacity: 0.5; }
+}
+
+@keyframes flashRow {
+  0% { background-color: rgba(255, 255, 255, 0.1); }
+  100% { background-color: transparent; }
+}
+
+.new-row td {
+  animation: flashRow 0.8s ease-out forwards;
+}
+
+@keyframes priceUpdateUp {
+  0% { background-color: var(--up-bg); }
+  100% { background-color: transparent; }
+}
+
+@keyframes priceUpdateDown {
+  0% { background-color: var(--down-bg); }
+  100% { background-color: transparent; }
+}
+
+.price-flash-up {
+  animation: priceUpdateUp 0.8s ease-out;
+}
+
+.price-flash-down {
+  animation: priceUpdateDown 0.8s ease-out;
+}
